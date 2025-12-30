@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yılbaşı Kar Küresi 🎄❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Yıldızlar */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+#scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* Kar Küresi Konteyneri */
+.snow-globe-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#globe {
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  border: 10px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 0 100px rgba(255, 255, 255, 0.6),
+    inset 0 40px 80px rgba(255, 255, 255, 0.2),
+    inset 0 -20px 40px rgba(0, 0, 0, 0.15);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.4), transparent 50%),
+    radial-gradient(circle at center, #1a3a52, #0d1b2a);
+  position: relative;
+  overflow: hidden;
+  animation: globeFloat 6s ease-in-out infinite;
+}
+
+@keyframes globeFloat {
+  0%, 100% { transform: translateY(0px) rotateX(2deg); }
+  50% { transform: translateY(-15px) rotateX(-2deg); }
+}
+
+/* Kar Küresi Tabanı */
+.globe-base {
+  width: 350px;
+  height: 60px;
+  background: linear-gradient(to bottom, #8b4513, #654321);
+  border-radius: 50px;
+  position: relative;
+  top: -30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  border: 4px solid #5d3a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.globe-base::before {
+  content: "✨ Happy New Year ✨";
+  color: #ffd700;
+  font-weight: bold;
+  font-size: 1.1em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Zemin */
+.ground {
+  position: absolute;
+  bottom: 30px;
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.3));
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* Yılbaşı Ağacı */
+.christmas-tree {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.tree-part {
+  width: 0;
+  height: 0;
+  border-left: 85px solid transparent;
+  border-right: 85px solid transparent;
+  border-bottom: 110px solid #1a4d2e;
+  position: relative;
+  margin: -35px auto;
+  animation: treeGrow 2s ease-out;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.tree-part::before {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 75px solid transparent;
+  border-right: 75px solid transparent;
+  border-bottom: 100px solid #2d5016;
+  left: 50%;
+  top: 5px;
+  transform: translateX(-50%);
+}
+
+.tree-part::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 65px solid transparent;
+  border-right: 65px solid transparent;
+  border-bottom: 90px solid #3a6b1f;
+  left: 50%;
+  top: 10px;
+  transform: translateX(-50%);
+}
+
+.tree-part:nth-child(1) {
+  border-left-width: 85px;
+  border-right-width: 85px;
+  border-bottom-width: 110px;
+}
+
+.tree-part:nth-child(1)::before {
+  border-left-width: 75px;
+  border-right-width: 75px;
+  border-bottom-width: 100px;
+}
+
+.tree-part:nth-child(1)::after {
+  border-left-width: 65px;
+  border-right-width: 65px;
+  border-bottom-width: 90px;
+}
+
+.tree-part:nth-child(2) {
+  border-left-width: 72px;
+  border-right-width: 72px;
+  border-bottom-width: 95px;
+  border-bottom-color: #1f5c3a;
+}
+
+.tree-part:nth-child(2)::before {
+  border-left-width: 62px;
+  border-right-width: 62px;
+  border-bottom-width: 85px;
+  border-bottom-color: #2d5016;
+}
+
+.tree-part:nth-child(2)::after {
+  border-left-width: 52px;
+  border-right-width: 52px;
+  border-bottom-width: 75px;
+  border-bottom-color: #3a6b1f;
+}
+
+.tree-part:nth-child(3) {
+  border-left-width: 58px;
+  border-right-width: 58px;
+  border-bottom-width: 80px;
+  border-bottom-color: #246b3f;
+}
+
+.tree-part:nth-child(3)::before {
+  border-left-width: 48px;
+  border-right-width: 48px;
+  border-bottom-width: 70px;
+  border-bottom-color: #2d5016;
+}
+
+.tree-part:nth-child(3)::after {
+  border-left-width: 38px;
+  border-right-width: 38px;
+  border-bottom-width: 60px;
+  border-bottom-color: #4d8526;
+}
+
+@keyframes treeGrow {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Ağaç gövdesi */
+.tree-trunk {
+  width: 40px;
+  height: 45px;
+  background: linear-gradient(to right, #4a2c17, #654321, #4a2c17);
+  margin: 0 auto;
+  border-radius: 5px;
+  position: relative;
+  top: -15px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Yıldız */
+.tree-star {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3em;
+  animation: starGlow 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 15px gold) drop-shadow(0 0 30px rgba(255,215,0,0.5));
+}
+
+@keyframes starGlow {
+  0%, 100% {
+    transform: translateX(-50%) scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 15px gold) drop-shadow(0 0 30px rgba(255,215,0,0.5));
+  }
+  50% {
+    transform: translateX(-50%) scale(1.15) rotate(180deg);
+    filter: drop-shadow(0 0 25px gold) drop-shadow(0 0 40px rgba(255,215,0,0.8));
+  }
+}
+
+/* Işık zincirleri */
+.tree-lights {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.light {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: lightTwinkle 1.5s ease-in-out infinite;
+  box-shadow: 0 0 15px currentColor, 0 0 25px currentColor;
+}
+
+.light.red {
+  background: #ff4444;
+  color: #ff4444;
+}
+
+.light.yellow {
+  background: #ffdd44;
+  color: #ffdd44;
+}
+
+.light.blue {
+  background: #4488ff;
+  color: #4488ff;
+}
+
+.light.green {
+  background: #44ff88;
+  color: #44ff88;
+}
+
+.light.purple {
+  background: #dd44ff;
+  color: #dd44ff;
+}
+
+.light.orange {
+  background: #ff8844;
+  color: #ff8844;
+}
+
+@keyframes lightTwinkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Işık konumları - sarmal şekilde */
+.light:nth-child(1) { left: 50%; top: 15%; animation-delay: 0s; }
+.light:nth-child(2) { left: 65%; top: 20%; animation-delay: 0.2s; }
+.light:nth-child(3) { left: 35%; top: 20%; animation-delay: 0.4s; }
+.light:nth-child(4) { left: 75%; top: 30%; animation-delay: 0.6s; }
+.light:nth-child(5) { left: 25%; top: 30%; animation-delay: 0.8s; }
+.light:nth-child(6) { left: 60%; top: 35%; animation-delay: 1s; }
+.light:nth-child(7) { left: 40%; top: 35%; animation-delay: 1.2s; }
+.light:nth-child(8) { left: 70%; top: 45%; animation-delay: 0.3s; }
+.light:nth-child(9) { left: 30%; top: 45%; animation-delay: 0.5s; }
+.light:nth-child(10) { left: 55%; top: 50%; animation-delay: 0.7s; }
+.light:nth-child(11) { left: 45%; top: 50%; animation-delay: 0.9s; }
+.light:nth-child(12) { left: 65%; top: 58%; animation-delay: 1.1s; }
+.light:nth-child(13) { left: 35%; top: 58%; animation-delay: 0.1s; }
+.light:nth-child(14) { left: 72%; top: 68%; animation-delay: 0.4s; }
+.light:nth-child(15) { left: 28%; top: 68%; animation-delay: 0.6s; }
+.light:nth-child(16) { left: 50%; top: 72%; animation-delay: 0.8s; }
+
+
+/* Hediyeler */
+.gifts-container {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 250px;
+  height: 60px;
+  z-index: 3;
+}
+
+.gift {
+  width: 38px;
+  height: 38px;
+  position: absolute;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: giftAppear 1s ease-out backwards;
+}
+
+/* Hediyeler ağacın önünde ve etrafında */
+.gift:nth-child(1) {
+  left: 0%;
+  bottom: 8px;
+  animation-delay: 0.5s;
+  transform: rotate(-8deg);
+}
+.gift:nth-child(2) {
+  left: 18%;
+  bottom: 2px;
+  animation-delay: 0.6s;
+  transform: rotate(5deg);
+}
+.gift:nth-child(3) {
+  left: 38%;
+  bottom: 0px;
+  animation-delay: 0.7s;
+  transform: rotate(-3deg);
+}
+.gift:nth-child(4) {
+  left: 58%;
+  bottom: 1px;
+  animation-delay: 0.8s;
+  transform: rotate(7deg);
+}
+.gift:nth-child(5) {
+  left: 78%;
+  bottom: 5px;
+  animation-delay: 0.9s;
+  transform: rotate(-5deg);
+}
+.gift:nth-child(6) {
+  left: 8%;
+  bottom: 22px;
+  animation-delay: 1s;
+  transform: rotate(10deg);
+}
+.gift:nth-child(7) {
+  left: 28%;
+  bottom: 25px;
+  animation-delay: 1.1s;
+  transform: rotate(-6deg);
+}
+.gift:nth-child(8) {
+  left: 48%;
+  bottom: 20px;
+  animation-delay: 1.2s;
+  transform: rotate(4deg);
+}
+.gift:nth-child(9) {
+  left: 68%;
+  bottom: 24px;
+  animation-delay: 1.3s;
+  transform: rotate(-9deg);
+}
+.gift:nth-child(10) {
+  left: 88%;
+  bottom: 18px;
+  animation-delay: 1.4s;
+  transform: rotate(6deg);
+}
+
+@keyframes giftAppear {
+  from {
+    transform: translateY(100px) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.gift:hover {
+  transform: scale(1.2) translateY(-8px) !important;
+  filter: brightness(1.3) drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+  z-index: 10;
+}
+
+.gift-box {
+  width: 100%;
+  height: 75%;
+  background: linear-gradient(145deg, var(--gift-color) 0%, var(--gift-dark) 100%);
+  border-radius: 4px;
+  position: absolute;
+  bottom: 0;
+  box-shadow:
+    0 8px 16px rgba(0, 0, 0, 0.5),
+    inset -3px -3px 6px rgba(0, 0, 0, 0.3),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.15);
+  border: 1.5px solid rgba(0, 0, 0, 0.15);
+}
+
+.gift-box::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  right: 5px;
+  height: 40%;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.1), transparent);
+  border-radius: 2px;
+}
+
+.gift-ribbon {
+  width: 10px;
+  height: 100%;
+  background: linear-gradient(90deg, #b8860b 0%, #ffd700 50%, #b8860b 100%);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  box-shadow:
+    0 0 6px rgba(212, 175, 55, 0.6),
+    inset 1px 0 2px rgba(255, 255, 255, 0.3),
+    inset -1px 0 2px rgba(0, 0, 0, 0.2);
+}
+
+.gift-ribbon::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(180deg, #b8860b 0%, #ffd700 50%, #b8860b 100%);
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow:
+    0 0 6px rgba(212, 175, 55, 0.6),
+    inset 0 1px 2px rgba(255, 255, 255, 0.3),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.gift-bow {
+  width: 22px;
+  height: 12px;
+  background: linear-gradient(145deg, #ffd700 0%, #daa520 100%);
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 60% 60% 0 0;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.7), 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.gift-bow::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(145deg, #ffd700 0%, #daa520 100%);
+  border-radius: 60% 60% 0 60%;
+  position: absolute;
+  top: 0;
+  left: -9px;
+  transform: rotate(-45deg);
+  box-shadow: 0 0 4px rgba(255, 215, 0, 0.5);
+}
+
+.gift-bow::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(145deg, #ffd700 0%, #daa520 100%);
+  border-radius: 60% 60% 60% 0;
+  position: absolute;
+  top: 0;
+  right: -9px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 4px rgba(255, 215, 0, 0.5);
+}
+
+/* Bildirim Balonu */
+.notification-bubble {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  background: rgba(255, 255, 255, 0.95);
+  padding: 12px 20px;
+  border-radius: 25px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  z-index: 50;
+  text-align: center;
+  opacity: 0;
+  transition: all 0.4s ease;
+  white-space: nowrap;
+  font-size: 0.9em;
+  color: #c41e3a;
+  font-weight: 600;
+}
+
+.notification-bubble.show {
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+}
+
+.notification-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid rgba(255, 255, 255, 0.95);
+}
+
+/* Mesaj Modal */
+.message-modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  max-width: 350px;
+  text-align: center;
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.message-modal.active {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.message-modal h2 {
+  color: #c41e3a;
+  font-size: 1.5em;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.message-modal p {
+  color: #333;
+  font-size: 1.1em;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.close-btn {
+  background: linear-gradient(135deg, #c41e3a, #e74c3c);
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(196, 30, 58, 0.3);
+}
+
+.close-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(196, 30, 58, 0.5);
+}
+
+/* Kar Taneleri */
+.snow {
+  position: absolute;
+  top: -10px;
+  font-size: 14px;
+  animation: snowfall linear infinite;
+  pointer-events: none;
+  z-index: 50;
+}
+
+@keyframes snowfall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Kalp Efekti */
+.heart-particle {
+  position: absolute;
+  font-size: 1.5em;
+  animation: heartFloat 2s ease-out forwards;
+  pointer-events: none;
+  z-index: 60;
+}
+
+@keyframes heartFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(180deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5) translateY(-100px) rotate(360deg);
+  }
+}
+
+/* Işıltı efekti */
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  animation: sparkleAnim 1.5s ease-out forwards;
+  pointer-events: none;
+  z-index: 55;
+}
+
+@keyframes sparkleAnim {
+  0% {
+    opacity: 1;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0) translateY(-50px);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #globe {
+    width: 350px;
+    height: 350px;
+  }
+
+  .globe-base {
+    width: 280px;
+  }
+
+  .tree-part {
+    border-left-width: 45px;
+    border-right-width: 45px;
+    border-bottom-width: 60px;
+  }
+
+  .gift {
+    width: 28px;
+    height: 28px;
+  }
+
+  .gifts-container {
+    width: 220px;
+  }
+
+  .gift {
+    width: 32px;
+    height: 32px;
+  }
+
+  .message-modal {
+    max-width: 280px;
+    padding: 20px 25px;
+  }
+
+  .notification-bubble {
+    font-size: 0.8em;
+    padding: 10px 16px;
+    bottom: 100px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="scene">
+  <div class="snow-globe-container">
+    <div id="globe">
+      <!-- Zemin -->
+      <div class="ground"></div>
+
+      <!-- Yılbaşı Ağacı -->
+      <div class="christmas-tree">
+        <div class="tree-star">⭐</div>
+        <div class="tree-lights">
+          <div class="light red"></div>
+          <div class="light yellow"></div>
+          <div class="light blue"></div>
+          <div class="light green"></div>
+          <div class="light purple"></div>
+          <div class="light orange"></div>
+          <div class="light red"></div>
+          <div class="light yellow"></div>
+          <div class="light blue"></div>
+          <div class="light green"></div>
+          <div class="light purple"></div>
+          <div class="light orange"></div>
+          <div class="light red"></div>
+          <div class="light yellow"></div>
+          <div class="light blue"></div>
+          <div class="light green"></div>
+        </div>
+        <div class="tree-part"></div>
+        <div class="tree-part"></div>
+        <div class="tree-part"></div>
+        <div class="tree-trunk"></div>
+      </div>
+
+      <!-- Hediyeler -->
+      <div class="gifts-container">
+        <div class="gift" data-gift="1" style="--gift-color: #c41e3a; --gift-dark: #8b1528;">
+          <div class="gift-box"></div>
+          <div class="gift-ribbon"></div>
+          <div class="gift-bow"></div>
+        </div>
+        <div class="gift" data-gift="2" style="--gift-color: #2d5016; --gift-dark: #1a3009;">
+          <div class="gift-box"></div>
+          <div class="gift-ribbon"></div>
+          <div class="gift-bow"></div>
+        </div>
+        <div class="gift" data-gift="3" style="--gift-color: #1e3a8a; --gift-dark: #0f1e4d;">
+          <div class="gift-box"></div>
+          <div class="gift-ribbon"></div>
+          <div class="gift-bow"></div>
+        </div>
+        <div class="gift" data-gift="4" style="--gift-color: #7c2d12; --gift-dark: #4a1b0b;">
+          <div class="gift-box"></div>
+          <div class="gift-ribbon"></div>
+          <div class="gift-bow"></div>
+        </div>
+        <div class="gift" data-gift="5" style="--gift-color: #9333ea; --gift-dark: #6b1fb3;">
+          <div class="gift-box"></div>
+          <div class="gift-ribbon"></div>
+          <div class="gift-bow"></div>
+        </div>
+        <div class="gift" data-gift="6" style="--gift-color: #d97706; --gift-dark: #a35704;">
+          <div class="gift-box"></div>
+          <div class="gift-ribbon"></div>
+          <div class="gift-bow"></div>
+        </div>
+        <div class="gift" data-gift="7" style="--gift-color: #be123c; --gift-dark: #8b0d2b;">
+          <div class="gift-box"></div>
+          <div class="gift-ribbon"></div>
+          <div class="gift-bow"></div>
+        </div>
+        <div class="gift" data-gift="8" style="--gift-color: #0f766e; --gift-dark: #0a4d47;">
+          <div class="gift-box"></div>
+          <div class="gift-ribbon"></div>
+          <div class="gift-bow"></div>
+        </div>
+        <div class="gift" data-gift="9" style="--gift-color: #c026d3; --gift-dark: #8b1b96;">
+          <div class="gift-box"></div>
+          <div class="gift-ribbon"></div>
+          <div class="gift-bow"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kar Küresi Tabanı -->
+    <div class="globe-base"></div>
+  </div>
+
+  <!-- Bildirim Balonu -->
+  <div class="notification-bubble" id="notification">
+    🎁 Hediyelerini açmayı unutma! 💝
+  </div>
+</div>
+
+<!-- Mesaj Modal -->
+<div class="message-modal" id="messageModal">
+  <h2 id="modalTitle"></h2>
+  <p id="modalMessage"></p>
+  <button class="close-btn" onclick="closeModal()">💝 Seni Çok Seviyorum</button>
+</div>
+
+<script>
+// Yıldızlar oluştur
+function createStars() {
+  for(let i = 0; i < 80; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.left = Math.random() * 100 + 'vw';
+    star.style.top = Math.random() * 100 + 'vh';
+    star.style.animationDelay = Math.random() * 3 + 's';
+    document.body.appendChild(star);
+  }
+}
+createStars();
+
+// Kar taneleri oluştur
+function createSnow() {
+  for(let i = 0; i < 120; i++) {
+    const snow = document.createElement('div');
+    snow.className = 'snow';
+    const snowTypes = ['❄️', '❅', '❆', '✻', '✼', '✽'];
+    snow.innerHTML = snowTypes[Math.floor(Math.random() * snowTypes.length)];
+    snow.style.left = Math.random() * 100 + 'vw';
+    snow.style.animationDuration = (4 + Math.random() * 8) + 's';
+    snow.style.opacity = 0.4 + Math.random() * 0.6;
+    snow.style.animationDelay = Math.random() * 5 + 's';
+    snow.style.fontSize = (10 + Math.random() * 10) + 'px';
+    document.body.appendChild(snow);
+  }
+}
+createSnow();
+
+// Hediye mesajları
+const giftMessages = {
+  1: {
+    title: "💖",
+    message: "2025'de başıma gelen en güzel şey sendin. Hayatıma girip benim olduğun için teşekkür ederim sevgilim."
+  },
+  2: {
+    title: "🌟",
+    message: "Aklımı kaçırdım seninle güzelim."
+  },
+  3: {
+    title: "💕",
+    message: "Yanımda olmanı istediğin sürece hep yanında olacağım. Seni her gün, dünden biraz daha fazla sevicem."
+  },
+  4: {
+    title: "✨",
+    message: "Hayal ettiğimiz her şey gerçek olacak, inan bana."
+  },
+  5: {
+    title: "🎁",
+    message: "Dilerimki asla caymazsın benim olmaktan."
+  },
+  6: {
+    title: "🌈",
+    message: "Sen yanımdayken hayat daha renkli, hayatımın rengi sensin."
+  },
+  7: {
+    title: "💜",
+    message: "Bana öyle güldüğün gün var ya.."
+  },
+  8: {
+    title: "💞",
+    message: "Taktım aklımı sana ben sen çok özelsin."
+  },
+  9: {
+    title: "💘",
+    message: "Seninle her anı paylaşmak, her günü seninle yaşamak istiyorum."
+  }
+};
+
+
+// Hediye tıklama olayı
+const gifts = document.querySelectorAll('.gift');
+const modal = document.getElementById('messageModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalMessage = document.getElementById('modalMessage');
+const globe = document.getElementById('globe');
+
+gifts.forEach(gift => {
+  gift.addEventListener('click', function(e) {
+    const giftNum = this.dataset.gift;
+    const message = giftMessages[giftNum];
+
+    // Modal'ı aç
+    modalTitle.textContent = message.title;
+    modalMessage.textContent = message.message;
+    modal.classList.add('active');
+
+    // Kalp efekti oluştur
+    createHeartEffect(e.clientX, e.clientY);
+
+    // Işıltı efekti
+    createSparkles(e.clientX, e.clientY);
+
+    // Ek kar efekti
+    createExtraSnow();
+  });
+});
+
+// Modal'ı kapat
+function closeModal() {
+  modal.classList.remove('active');
+}
+
+// Modal dışına tıklayınca kapat
+modal.addEventListener('click', function(e) {
+  if(e.target === modal) {
+    closeModal();
+  }
+});
+
+// Kalp efekti
+function createHeartEffect(x, y) {
+  const hearts = ['💖', '💕', '💗', '💓', '💘', '❤️', '💝'];
+  for(let i = 0; i < 8; i++) {
+    setTimeout(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart-particle';
+      heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.style.left = x + (Math.random() - 0.5) * 100 + 'px';
+      heart.style.top = y + (Math.random() - 0.5) * 100 + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 2000);
+    }, i * 100);
+  }
+}
+
+// Işıltı efekti
+function createSparkles(x, y) {
+  for(let i = 0; i < 15; i++) {
+    setTimeout(() => {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.style.left = x + (Math.random() - 0.5) * 80 + 'px';
+      sparkle.style.top = y + (Math.random() - 0.5) * 80 + 'px';
+      sparkle.style.animationDelay = Math.random() * 0.3 + 's';
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 1500);
+    }, i * 50);
+  }
+}
+
+// Ekstra kar efekti
+function createExtraSnow() {
+  const rect = globe.getBoundingClientRect();
+  for(let i = 0; i < 20; i++) {
+    setTimeout(() => {
+      const snow = document.createElement('div');
+      snow.className = 'snow';
+      snow.innerHTML = '❄️';
+      snow.style.left = (rect.left + Math.random() * rect.width) + 'px';
+      snow.style.top = rect.top + 'px';
+      snow.style.animationDuration = '3s';
+      snow.style.opacity = '0.9';
+      snow.style.fontSize = '18px';
+      document.body.appendChild(snow);
+      setTimeout(() => snow.remove(), 3000);
+    }, i * 80);
+  }
+}
+
+// Kar küresine tıklama - genel efekt
+globe.addEventListener('click', function(e) {
+  if(!e.target.closest('.gift')) {
+    createSparkles(e.clientX, e.clientY);
+  }
+});
+
+// Klavye kontrolü - ESC ile modal kapat
+document.addEventListener('keydown', function(e) {
+  if(e.key === 'Escape') {
+    closeModal();
+  }
+});
+
+// Bildirim balonu göster
+const notification = document.getElementById('notification');
+setTimeout(() => {
+  notification.classList.add('show');
+}, 1500);
+
+// Bildirim balonunu 4 saniye sonra gizle
+setTimeout(() => {
+  notification.classList.remove('show');
+}, 5500);
+
+</script>
+
+</body>
+</html>
